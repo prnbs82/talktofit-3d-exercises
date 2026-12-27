@@ -1,4 +1,5 @@
 import { ExercisePlayer, type Mistake, type Sex } from './player'
+import { workoutOnly } from './workout'
 
 interface Exercise {
   id: string
@@ -182,8 +183,8 @@ addEventListener('keydown', (e) => {
 fetch(`${import.meta.env.BASE_URL}catalog.json`)
   .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
   .then((all: Exercise[]) => {
-    exercises = all
-    for (const name of [...new Set(all.flatMap((e) => e.muscles.map((m) => m.name)))].sort()) filter.add(new Option(name))
+    exercises = workoutOnly(all)
+    for (const name of [...new Set(exercises.flatMap((e) => e.muscles.map((m) => m.name)))].sort()) filter.add(new Option(name))
     list()
     return open()
   })
